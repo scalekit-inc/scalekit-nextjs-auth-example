@@ -7,7 +7,7 @@ import { format, differenceInMinutes } from 'date-fns';
 import SessionActions from '@/components/SessionActions';
 
 export default async function SessionsPage() {
-  const session = getSession();
+  const session = await getSession();
 
   // Redirect to login if not authenticated
   if (!session) {

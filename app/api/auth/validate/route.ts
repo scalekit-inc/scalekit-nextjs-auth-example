@@ -14,7 +14,7 @@ interface TokenClaims {
 
 export async function POST(request: NextRequest) {
   try {
-    const session = getSession();
+    const session = await getSession();
     
     if (!session?.tokens.access_token) {
       return NextResponse.json(

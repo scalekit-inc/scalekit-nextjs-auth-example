@@ -7,7 +7,7 @@ import SessionTime from '@/components/SessionTime';
 import { format } from 'date-fns';
 
 export default async function DashboardPage() {
-  const session = getSession();
+  const session = await getSession();
 
   // Redirect to login if not authenticated
   if (!session) {

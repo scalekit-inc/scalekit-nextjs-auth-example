@@ -4,7 +4,7 @@ import Link from 'next/link';
 import LogoutButton from '@/components/LogoutButton';
 
 export default async function PermissionDeniedPage() {
-  const session = getSession();
+  const session = await getSession();
 
   // If not authenticated, redirect to login
   if (!session) {

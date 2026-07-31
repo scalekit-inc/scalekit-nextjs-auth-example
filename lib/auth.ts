@@ -3,13 +3,12 @@
  */
 import { getSession } from './cookies';
 import { getScalekitClient } from './scalekit';
-import { cookies } from 'next/headers';
 
 /**
  * Check if user is authenticated
  */
 export async function isAuthenticated(): Promise<boolean> {
-  const session = getSession();
+  const session = await getSession();
   return session !== null;
 }
 
@@ -17,7 +16,7 @@ export async function isAuthenticated(): Promise<boolean> {
  * Get current user from session
  */
 export async function getCurrentUser() {
-  const session = getSession();
+  const session = await getSession();
   return session?.user || null;
 }
 
@@ -25,7 +24,7 @@ export async function getCurrentUser() {
  * Get access token from session
  */
 export async function getAccessToken(): Promise<string | null> {
-  const session = getSession();
+  const session = await getSession();
   return session?.tokens.access_token || null;
 }
 
@@ -33,7 +32,7 @@ export async function getAccessToken(): Promise<string | null> {
  * Check if user has a specific permission
  */
 export async function hasPermission(permission: string): Promise<boolean> {
-  const session = getSession();
+  const session = await getSession();
   if (!session?.tokens.access_token) {
     return false;
   }
@@ -59,4 +58,3 @@ export async function hasPermission(permission: string): Promise<boolean> {
 }
 
 // isTokenExpired is now exported from cookies.ts
-

@@ -7,11 +7,13 @@ import { redirect } from 'next/navigation';
 export default async function CallbackPage({
   searchParams,
 }: {
-  searchParams: { [key: string]: string | string[] | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
+  const resolvedSearchParams = await searchParams;
+
   // Build query string from searchParams
   const queryParams = new URLSearchParams();
-  Object.entries(searchParams).forEach(([key, value]) => {
+  Object.entries(resolvedSearchParams).forEach(([key, value]) => {
     if (value) {
       if (Array.isArray(value)) {
         value.forEach(v => queryParams.append(key, v));
@@ -26,4 +28,3 @@ export default async function CallbackPage({
   const queryString = queryParams.toString();
   redirect(`/api/auth/callback${queryString ? `?${queryString}` : ''}`);
 }
-

@@ -2,7 +2,7 @@
  * Cookie utilities for session management
  */
 import { cookies } from 'next/headers';
-import { ReadonlyRequestCookies } from 'next/dist/server/web/spec-extension/adapters/request-cookies';
+import type { ReadonlyRequestCookies } from 'next/dist/server/web/spec-extension/adapters/request-cookies';
 
 const SESSION_COOKIE_NAME = 'scalekit_session';
 const STATE_COOKIE_NAME = 'oauth_state';
@@ -43,8 +43,8 @@ export function isTokenExpired(session: SessionData | null): boolean {
 /**
  * Get session data from cookies
  */
-export function getSession(cookieStore?: ReadonlyRequestCookies): SessionData | null {
-  const cookie = cookieStore || cookies();
+export async function getSession(cookieStore?: ReadonlyRequestCookies): Promise<SessionData | null> {
+  const cookie = cookieStore || (await cookies());
   const sessionCookie = cookie.get(SESSION_COOKIE_NAME);
   
   if (!sessionCookie?.value) {
@@ -62,7 +62,7 @@ export function getSession(cookieStore?: ReadonlyRequestCookies): SessionData | 
  * Set session data in cookies
  */
 export async function setSession(sessionData: SessionData): Promise<void> {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const expiresAt = new Date(sessionData.tokens.expires_at);
   
   cookieStore.set(SESSION_COOKIE_NAME, JSON.stringify(sessionData), {
@@ -78,15 +78,15 @@ export async function setSession(sessionData: SessionData): Promise<void> {
  * Clear session (logout)
  */
 export async function clearSession(): Promise<void> {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   cookieStore.delete(SESSION_COOKIE_NAME);
 }
 
 /**
  * Get OAuth state from cookies
  */
-export function getOAuthState(cookieStore?: ReadonlyRequestCookies): string | null {
-  const cookie = cookieStore || cookies();
+export async function getOAuthState(cookieStore?: ReadonlyRequestCookies): Promise<string | null> {
+  const cookie = cookieStore || (await cookies());
   const stateCookie = cookie.get(STATE_COOKIE_NAME);
   return stateCookie?.value || null;
 }
@@ -95,7 +95,7 @@ export function getOAuthState(cookieStore?: ReadonlyRequestCookies): string | nu
  * Set OAuth state in cookies
  */
 export async function setOAuthState(state: string): Promise<void> {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   cookieStore.set(STATE_COOKIE_NAME, state, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
@@ -109,7 +109,6 @@ export async function setOAuthState(state: string): Promise<void> {
  * Clear OAuth state
  */
 export async function clearOAuthState(): Promise<void> {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   cookieStore.delete(STATE_COOKIE_NAME);
 }
-
