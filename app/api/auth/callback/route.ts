@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
   }
 
   // Verify state
-  const storedState = getOAuthState();
+  const storedState = await getOAuthState();
   if (!state || state !== storedState) {
     return NextResponse.redirect(
       new URL('/error?error=' + encodeURIComponent('Invalid state parameter. Please try logging in again.'), request.url)

@@ -8,7 +8,7 @@ import * as jose from 'jose';
 
 export async function POST(request: NextRequest) {
   try {
-    const session = getSession();
+    const session = await getSession();
     
     if (!session?.tokens.refresh_token) {
       return NextResponse.json(

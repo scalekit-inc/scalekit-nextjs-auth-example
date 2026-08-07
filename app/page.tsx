@@ -4,7 +4,7 @@ import Link from 'next/link';
 import LogoutButton from '@/components/LogoutButton';
 
 export default async function Home() {
-  const session = getSession();
+  const session = await getSession();
 
   // If authenticated, redirect to dashboard
   if (session) {

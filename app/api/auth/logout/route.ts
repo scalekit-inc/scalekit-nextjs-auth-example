@@ -7,7 +7,7 @@ import { getSession, clearSession } from '@/lib/cookies';
 
 export async function POST(request: NextRequest) {
   try {
-    const session = getSession();
+    const session = await getSession();
     
     // Get logout URL from Scalekit
     if (session?.tokens.id_token) {

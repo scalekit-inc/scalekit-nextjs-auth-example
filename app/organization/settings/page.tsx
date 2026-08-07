@@ -5,7 +5,7 @@ import Link from 'next/link';
 import LogoutButton from '@/components/LogoutButton';
 
 export default async function OrganizationSettingsPage() {
-  const session = getSession();
+  const session = await getSession();
 
   // Redirect to login if not authenticated
   if (!session) {

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import LoginButton from '@/components/LoginButton';
 
 export default async function LoginPage() {
-  const session = getSession();
+  const session = await getSession();
 
   // If already authenticated, redirect to dashboard
   if (session) {
