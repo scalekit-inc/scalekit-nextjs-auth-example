@@ -28,7 +28,7 @@ Create or update `.env.local` in the project root:
 
 ```env
 # Replace placeholders with your values
-SCALEKIT_ENV_URL=https://your-env.scalekit.io
+SCALEKIT_ENVIRONMENT_URL=https://your-env.scalekit.io
 SCALEKIT_CLIENT_ID=YOUR_CLIENT_ID
 SCALEKIT_CLIENT_SECRET=YOUR_CLIENT_SECRET
 SCALEKIT_REDIRECT_URI=http://localhost:3000/auth/callback
@@ -40,7 +40,7 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 _Method B_ — environment variables:
 
 ```bash
-export SCALEKIT_ENV_URL=https://your-env.scalekit.io
+export SCALEKIT_ENVIRONMENT_URL=https://your-env.scalekit.io
 export SCALEKIT_CLIENT_ID=YOUR_CLIENT_ID
 export SCALEKIT_CLIENT_SECRET=YOUR_CLIENT_SECRET
 export SCALEKIT_REDIRECT_URI=http://localhost:3000/auth/callback
@@ -55,6 +55,9 @@ Important:
 ### Build and run
 
 ```bash
+git clone https://github.com/scalekit-inc/scalekit-nextjs-auth-example.git
+cd scalekit-nextjs-auth-example
+
 # Install dependencies
 npm install
 # or
