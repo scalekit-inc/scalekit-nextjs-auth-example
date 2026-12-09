@@ -18,6 +18,11 @@ What this example includes:
 
 ## 🛠️ Quick start
 
+```bash
+git clone https://github.com/scalekit-inc/scalekit-nextjs-auth-example.git
+cd scalekit-nextjs-auth-example
+```
+
 ### Configure Scalekit
 
 Pick one method below.
@@ -55,9 +60,6 @@ Important:
 ### Build and run
 
 ```bash
-git clone https://github.com/scalekit-inc/scalekit-nextjs-auth-example.git
-cd scalekit-nextjs-auth-example
-
 # Install dependencies
 npm install
 # or
